@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DateTime 10 Styles Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    background: #f0f2f5;
+  }
+
+  .datetime-box {
+    width: 220px;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    text-align: center;
+    font-size: 1.4rem;
+    padding: 10px;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+  }
+
+  span { display: block; margin: 1px 0; }
+
+  /* ---------- 10 Styles ---------- */
+
+  /* 1. Glass Peach */
+  .glass-peach {
+    background: rgba(255, 182, 193, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,182,193,0.5);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    color: #fff;
+  }
+
+  /* 2. Neon Blue */
+  .neon-blue {
+    background: #0d0d1a;
+    color: #00f0ff;
+    font-family: 'Orbitron', sans-serif;
+    box-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff55;
+  }
+
+  /* 3. Gradient Purple */
+  .gradient-purple {
+    background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  /* 4. Neumorphism */
+  .neumorphism {
+    background: #e0e0e0;
+    box-shadow: 6px 6px 15px #c5c5c7, -6px -6px 15px #ffffff;
+    color: #333;
+  }
+
+  /* 5. Digital Green */
+  .digital-green {
+    background: #111;
+    color: #00ff00;
+    font-family: 'Roboto Mono', monospace;
+    box-shadow: 0 0 10px #00ff0055;
+  }
+
+  /* 6. Soft Yellow */
+  .soft-yellow {
+    background: #fff8dc;
+    color: #333;
+    border: 2px solid #ffd700;
+    box-shadow: 0 5px 10px rgba(255,215,0,0.4);
+  }
+
+  /* 7. Dark Glass */
+  .dark-glass {
+    background: rgba(30,30,30,0.3);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    color: #fff;
+  }
+
+  /* 8. Gradient Aqua */
+  .gradient-aqua {
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    color: #000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  /* 9. Retro Red */
+  .retro-red {
+    background: #ff4d4d;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  /* 10. Minimal White */
+  .minimal-white {
+    background: #fff;
+    color: #333;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+<body>
+
+  <div class="datetime-box glass-peach"><span id="date1">--/--/----</span><span id="time1">--:--:--</span><span id="weekday1">---</span></div>
+  <div class="datetime-box neon-blue"><span id="date2">--/--/----</span><span id="time2">--:--:--</span><span id="weekday2">---</span></div>
+  <div class="datetime-box gradient-purple"><span id="date3">--/--/----</span><span id="time3">--:--:--</span><span id="weekday3">---</span></div>
+  <div class="datetime-box neumorphism"><span id="date4">--/--/----</span><span id="time4">--:--:--</span><span id="weekday4">---</span></div>
+  <div class="datetime-box digital-green"><span id="date5">--/--/----</span><span id="time5">--:--:--</span><span id="weekday5">---</span></div>
+  <div class="datetime-box soft-yellow"><span id="date6">--/--/----</span><span id="time6">--:--:--</span><span id="weekday6">---</span></div>
+  <div class="datetime-box dark-glass"><span id="date7">--/--/----</span><span id="time7">--:--:--</span><span id="weekday7">---</span></div>
+  <div class="datetime-box gradient-aqua"><span id="date8">--/--/----</span><span id="time8">--:--:--</span><span id="weekday8">---</span></div>
+  <div class="datetime-box retro-red"><span id="date9">--/--/----</span><span id="time9">--:--:--</span><span id="weekday9">---</span></div>
+  <div class="datetime-box minimal-white"><span id="date10">--/--/----</span><span id="time10">--:--:--</span><span id="weekday10">---</span></div>
+
+<script>
+function updateDateTime() {
+  const now = new Date();
+  const options = { weekday: 'long' };
+  const date = now.toLocaleDateString('en-GB');
+  const time = now.toLocaleTimeString('en-US');
+  const weekday = now.toLocaleDateString('en-GB', options);
+
+  for(let i=1;i<=10;i++){
+    document.getElementById('date'+i).textContent = date;
+    document.getElementById('time'+i).textContent = time;
+    document.getElementById('weekday'+i).textContent = weekday;
+  }
+}
+
+setInterval(updateDateTime, 1000);
+updateDateTime();
+</script>
+</body>
+</html>
